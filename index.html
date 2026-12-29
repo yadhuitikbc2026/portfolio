@@ -1,0 +1,736 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yadhunandan K | Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #090d1b;
+    color: #f5f7ff;
+    font-family: 'Nunito Sans', sans-serif;
+}
+
+header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    padding: 18px 8%;
+    background: rgba(9,13,27,0.96);
+    backdrop-filter: blur(12px);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 1000;
+    border-bottom: 1px solid #252e48;
+}
+
+.logo {
+    font-family: 'Orbitron', sans-serif;
+    color: #5ee7ff;
+    font-size: 20px;
+}
+
+nav a {
+    color: #f5f7ff;
+    text-decoration: none;
+    margin-left: 22px;
+    font-weight: bold;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: #5ee7ff;
+}
+
+section {
+    min-height: 100vh;
+    padding: 110px 10% 70px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+h1, h2, h3 {
+    font-family: 'Orbitron', sans-serif;
+}
+
+h2 {
+    color: #5ee7ff;
+    text-align: center;
+    margin-bottom: 40px;
+    font-size: 32px;
+}
+
+/* HOME */
+.home {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+}
+
+.home-content {
+    max-width: 650px;
+    animation: slideLeft 1.2s ease;
+}
+
+.home-content h1 {
+    font-size: 42px;
+    margin: 15px 0;
+}
+
+.home-content h1 span {
+    color: #5ee7ff;
+}
+
+.home-content h3 {
+    color: #b69aff;
+    font-size: 23px;
+    min-height: 35px;
+}
+
+.home-content p {
+    line-height: 1.8;
+    margin: 20px 0;
+    color: #c5cee0;
+}
+
+.profile-img {
+    width: 280px;
+    height: 280px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 5px solid #5ee7ff;
+    box-shadow: 0 0 35px rgba(94,231,255,.35);
+    animation: float 3s ease-in-out infinite;
+}
+
+.btn {
+    display: inline-block;
+    padding: 12px 25px;
+    background: linear-gradient(45deg,#00b9db,#7865ed);
+    color: white;
+    text-decoration: none;
+    border-radius: 30px;
+    margin: 8px 8px 8px 0;
+    font-weight: bold;
+    transition: .3s;
+    border: none;
+    cursor: pointer;
+}
+
+.btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 20px #5ee7ff;
+}
+
+/* ABOUT */
+#about {
+    background: linear-gradient(135deg,#101a31,#17142f);
+    border-top: 1px solid #273b5a;
+    border-bottom: 1px solid #273b5a;
+}
+
+.about-wrapper {
+    max-width: 900px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 38px;
+    background: rgba(255,255,255,.045);
+    border: 1px solid rgba(94,231,255,.25);
+    border-radius: 22px;
+    box-shadow: 0 15px 45px rgba(0,0,0,.25);
+}
+
+.about-intro {
+    text-align: center;
+    font-size: 17px;
+    line-height: 1.9;
+    color: #d1d9eb;
+    margin-bottom: 30px;
+}
+
+.about-intro strong {
+    color: #5ee7ff;
+}
+
+.about-details {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 16px;
+}
+
+.about-item {
+    background: #111d36;
+    border: 1px solid #2b3c5b;
+    border-radius: 13px;
+    padding: 20px;
+    transition: .3s;
+}
+
+.about-item:hover {
+    border-color: #5ee7ff;
+    transform: translateY(-4px);
+}
+
+.about-item small {
+    display: block;
+    color: #9baac5;
+    font-size: 13px;
+    margin-bottom: 7px;
+}
+
+.about-item strong {
+    color: #ffffff;
+    font-size: 17px;
+}
+
+/* EDUCATION */
+#education {
+    background: linear-gradient(135deg,#0c1428,#17142f);
+}
+
+.education-container {
+    max-width: 900px;
+    width: 100%;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 25px;
+}
+
+.education-card {
+    background: #111d36;
+    padding: 35px 25px;
+    text-align: center;
+    border: 1px solid #2b3c5b;
+    border-radius: 18px;
+    transition: .3s;
+}
+
+.education-card:hover {
+    transform: translateY(-8px);
+    border-color: #5ee7ff;
+    box-shadow: 0 0 22px rgba(94,231,255,.2);
+}
+
+.education-card h3 {
+    color: #5ee7ff;
+    font-size: 25px;
+    margin-bottom: 15px;
+}
+
+.education-card p {
+    color: #c5cee0;
+    line-height: 1.8;
+}
+
+/* SKILLS */
+.skills-container,
+.projects-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+    gap: 22px;
+}
+
+.skill-card,
+.project-card {
+    background: #111a30;
+    padding: 28px;
+    text-align: center;
+    border-radius: 15px;
+    border: 1px solid #293753;
+    transition: .3s;
+}
+
+.skill-card:hover,
+.project-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 0 22px rgba(94,231,255,.2);
+    border-color: #5ee7ff;
+}
+
+.skill-card h3,
+.project-card h3 {
+    color: #5ee7ff;
+    margin-bottom: 12px;
+}
+
+.skill-card p,
+.project-card p {
+    color: #c5cee0;
+    line-height: 1.7;
+    margin-bottom: 10px;
+}
+
+/* PROJECT LINKS */
+.project-card a {
+    display: inline-block;
+    margin-top: 12px;
+    color: #5ee7ff;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.project-card a:hover {
+    text-decoration: underline;
+}
+
+.project-card a.btn {
+    color: white;
+}
+
+/* CONTACT */
+.contact-content {
+    text-align: center;
+    line-height: 2;
+}
+
+/* THANK YOU */
+.thank-you {
+    min-height: 45vh;
+    text-align: center;
+    align-items: center;
+    background: linear-gradient(135deg,#121d38,#21183c);
+    border-top: 1px solid #293753;
+}
+
+.thank-you h2 {
+    font-size: 34px;
+    margin-bottom: 15px;
+}
+
+.thank-you p {
+    color: #c5cee0;
+    font-size: 17px;
+    margin-bottom: 18px;
+}
+
+.visit-again {
+    color: #5ee7ff;
+    font-weight: bold;
+    text-decoration: none;
+    font-size: 18px;
+    border-bottom: 2px solid #5ee7ff;
+    padding-bottom: 4px;
+    transition: .3s;
+}
+
+.visit-again:hover {
+    color: white;
+    border-color: white;
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 22px;
+    background: #080c18;
+    color: #9baac5;
+}
+
+/* ANIMATIONS */
+.reveal {
+    opacity: 0;
+    transform: translateY(35px);
+    transition: 1s;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@keyframes float {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+
+@keyframes slideLeft {
+    from { opacity: 0; transform: translateX(-50px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+/* MOBILE */
+@media(max-width:768px) {
+    header {
+        flex-direction: column;
+        gap: 12px;
+        padding: 15px;
+    }
+
+    nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+    }
+
+    nav a {
+        margin: 0;
+        font-size: 13px;
+    }
+
+    .home {
+        flex-direction: column-reverse;
+        text-align: center;
+        padding-top: 150px;
+    }
+
+    .home-content h1 {
+        font-size: 30px;
+    }
+
+    .profile-img {
+        width: 210px;
+        height: 210px;
+    }
+
+    .about-wrapper {
+        padding: 22px;
+    }
+
+    .about-details,
+    .education-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    *,*::before,*::after {
+        scroll-behavior: auto !important;
+        animation: none !important;
+        transition: none !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+    <div class="logo">YADHU PORTFOLIO</div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#education">Education</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<!-- HOME -->
+<section class="home" id="home">
+
+    <div class="home-content">
+        <p>WELCOME TO MY PORTFOLIO</p>
+
+        <h1>Hello, I'm <span>Yadhunandan K</span></h1>
+
+        <h3 id="animatedRole"></h3>
+
+        <p>
+            I'm a passionate COPA trainee interested in web development,
+            programming and modern technology. I enjoy creating creative
+            and user-friendly websites.
+        </p>
+
+        <a href="#skills" class="btn">Discover More</a>
+        <a href="#about" class="btn">About Me</a>
+    </div>
+
+    <img src="photo/my%20image.png"
+         alt="Yadhunandan K"
+         class="profile-img">
+
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="reveal">
+
+    <h2>About Me</h2>
+
+    <div class="about-wrapper">
+
+        <p class="about-intro">
+            Hello! I'm <strong>Yadhunandan K</strong>, an enthusiastic
+            COPA trainee at ITI Kodom Belur, Kerala. I enjoy learning
+            programming, web development and modern technologies.
+            My goal is to become a skilled IT professional and create
+            innovative digital projects.
+        </p>
+
+        <div class="about-details">
+
+            <div class="about-item">
+                <small>FULL NAME</small>
+                <strong>Yadhunandan K</strong>
+            </div>
+
+            <div class="about-item">
+                <small>AGE</small>
+                <strong>18 Years</strong>
+            </div>
+
+            <div class="about-item">
+                <small>ROLE</small>
+                <strong>Trainee</strong>
+            </div>
+
+            <div class="about-item">
+                <small>INSTITUTE</small>
+                <strong>ITI Kodom Belur</strong>
+            </div>
+
+            <div class="about-item">
+                <small>TRADE</small>
+                <strong>COPA</strong>
+            </div>
+
+            <div class="about-item">
+                <small>LOCATION</small>
+                <strong>Kasaragod, Kerala</strong>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education" class="reveal">
+
+    <h2>My Education</h2>
+
+    <div class="education-container">
+
+        <div class="education-card">
+            <h3>10th Standard</h3>
+            <p>Secondary School Education</p>
+            <p>Completed 10th Standard</p>
+        </div>
+
+        <div class="education-card">
+            <h3>+2 (Higher Secondary)</h3>
+            <p>Higher Secondary Education</p>
+            <p>Completed +2</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="reveal">
+
+    <h2>My Skills</h2>
+
+    <div class="skills-container">
+
+        <div class="skill-card">
+            <h3>HTML</h3>
+            <p>Web page structure</p>
+        </div>
+
+        <div class="skill-card">
+            <h3>CSS</h3>
+            <p>Website styling and design</p>
+        </div>
+
+        <div class="skill-card">
+            <h3>JavaScript</h3>
+            <p>Interactive web development</p>
+        </div>
+
+        <div class="skill-card">
+            <h3>GitHub</h3>
+            <p>Project hosting and version control</p>
+        </div>
+
+        <div class="skill-card">
+            <h3>Website Creation</h3>
+            <p>Creating responsive and user-friendly websites</p>
+            <p>ITI Website Development</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="reveal">
+
+    <h2>My Projects</h2>
+
+    <div class="projects-container">
+
+        <div class="project-card">
+            <h3>ITI Website</h3>
+
+            <p>
+                A website created to present ITI Kodom Belur
+                and provide useful institute information.
+            </p>
+
+            <a href="https://yadhuitikbc2026.github.io/ITI-KODOMBELUR/"
+               target="_blank" rel="noopener">
+                View Project
+            </a>
+        </div>
+
+        <div class="project-card">
+            <h3>Simple Login</h3>
+
+            <p>
+                A simple login page that checks username and password
+                and displays valid or invalid messages.
+            </p>
+
+            <a href="login.html"
+               target="_blank" rel="noopener">
+                View Login Project
+            </a>
+        </div>
+
+        <div class="project-card">
+            <h3>Presentation</h3>
+
+            <p>
+                Artificial Intelligence: What It Is and Where It's Going.
+                Explore my PowerPoint presentation.
+            </p>
+
+            <a class="btn"
+               href="AI.pptx"
+               download="AI.pptx">
+                Download My PPT
+            </a>
+        </div>
+
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="reveal">
+
+    <h2>Contact Me</h2>
+
+    <div class="contact-content">
+
+        <p>Feel free to explore my work and projects.</p>
+
+        <a href="https://yadhuitikbc2026.github.io/ITI-KODOMBELUR/"
+           target="_blank" rel="noopener" class="btn">
+            My Website
+        </a>
+
+        <a href="https://github.com/YOUR_USERNAME"
+           target="_blank" rel="noopener" class="btn">
+            GitHub Profile
+        </a>
+
+    </div>
+</section>
+
+<!-- THANK YOU -->
+<section class="thank-you" id="thankyou">
+
+    <h2>Thank You for Visiting!</h2>
+
+    <p>I appreciate your time. Hope to see you again!</p>
+
+    <a href="#home" class="visit-again">
+        Visit Again ↑
+    </a>
+
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <p>© 2026 Yadhunandan K | All Rights Reserved</p>
+</footer>
+
+<script>
+
+// Animated role text
+const roles = [
+    "I'm a Trainee",
+    "COPA Student",
+    "Future ITI Professional"
+];
+
+let roleIndex = 0;
+let charIndex = 0;
+let deleting = false;
+
+function typeRole() {
+
+    const currentRole = roles[roleIndex];
+    const roleElement = document.getElementById("animatedRole");
+
+    if (!deleting) {
+
+        roleElement.textContent =
+            currentRole.substring(0, charIndex + 1);
+
+        charIndex++;
+
+        if (charIndex === currentRole.length) {
+            deleting = true;
+            setTimeout(typeRole, 1500);
+            return;
+        }
+
+    } else {
+
+        roleElement.textContent =
+            currentRole.substring(0, charIndex - 1);
+
+        charIndex--;
+
+        if (charIndex === 0) {
+            deleting = false;
+            roleIndex = (roleIndex + 1) % roles.length;
+        }
+    }
+
+    setTimeout(typeRole, deleting ? 50 : 100);
+}
+
+typeRole();
+
+// Scroll reveal animation
+function revealOnScroll() {
+
+    document.querySelectorAll(".reveal").forEach(section => {
+
+        const windowHeight = window.innerHeight;
+        const elementTop = section.getBoundingClientRect().top;
+
+        if (elementTop < windowHeight - 100) {
+            section.classList.add("active");
+        }
+
+    });
+}
+
+window.addEventListener("scroll", revealOnScroll);
+revealOnScroll();
+
+</script>
+
+</body>
+</html>
